@@ -1,0 +1,56 @@
+import random
+
+low = int(input("Give me the minimum for this number guessing game: "))
+high = int(input("Give me the maximum for this number guessing game: "))
+
+
+while True:
+    if low <= 0 and high <= low:
+        print("Invalid range, please try again")
+        low = int(input("Give me the minimum for this number guessing game: "))
+        high = int(input("Give me the maximum for this number guessing game: "))
+        continue
+
+
+    number = random.randint(low, high)
+    attempts = 0
+    guess = None
+    finished = False
+
+    while not finished:
+        try:
+
+            guess = int(input("Give me a guess: "))
+            attempts += 1
+    
+        except ValueError:
+            print("Try again (enter a number)")
+            continue
+        
+        if guess == number:
+            print("Spot on! Correct!")
+            print(f"The number of attempts was: {attempts}")
+            print("__________________________________")
+
+            again = input("Do you want to play again? (yes/no): ").lower()
+
+            if again == "yes":
+             
+                low = int(input("Give me the minimum for this number guessing game: "))
+                high = int(input("Give me the maximum for this number guessing game: "))
+                finished = True 
+            else:
+                print("Thank you for playing the game!")
+                exit() 
+        else:
+            if abs(guess - number) <= 3:
+                print("You are very close")
+            elif abs(guess - number) <= 7:
+                print("Close")
+            else:
+                print("You are very far")
+
+            if guess > number:
+                print("Too high")
+            else:
+                print("Too low")
